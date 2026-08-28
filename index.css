@@ -1236,7 +1236,7 @@ textarea::placeholder{
   }
 
   .book{
-    width:min(84vw, 380px, calc((100dvh - 180px) * 9 / 16));
+    width:min(90vw, 400px, calc((100dvh - 155px) * 9 / 16));
     aspect-ratio:9/16;
     height:auto;
     min-height:0;
