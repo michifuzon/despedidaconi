@@ -1,0 +1,35 @@
+/* ══════════════════════════════════════════════════════════
+   DESPEDIDA CONI — paleta y tokens compartidos
+   Único lugar para tocar colores, tipografías y espaciados.
+   ══════════════════════════════════════════════════════════ */
+
+:root{
+
+  /* España — rojo y amarillo como protagonistas */
+  --red:        #D62839;
+  --red-dark:   #7A1220;
+  --red-deep:   #4A0B14;
+  --yellow:     #FFC933;
+  --gold:       #E8A93A;
+  --terracotta: #C1663B;
+  --spotify-green: #1DB954;
+
+  /* Papel cálido */
+  --cream:      #FFF6E4;
+  --cream-soft: #FFFCF5;
+  --ink:        #3A1B12;
+  --ink-soft:   rgba(58,27,18,0.68);
+  --line:       rgba(58,27,18,0.14);
+
+  --gap-xs: 10px;
+  --gap-sm: 18px;
+  --gap-md: 28px;
+  --gap-lg: 44px;
+
+  --ease-spring: cubic-bezier(0.34,1.56,0.64,1);
+  --ease-out: cubic-bezier(0.4,0,0.2,1);
+
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Outfit', sans-serif;
+  --font-script: 'Caveat', cursive;
+}
