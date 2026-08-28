@@ -1,5 +1,5 @@
 // ══════════════════════════════════════════════════════════
-// DESPEDIDA CONNIE — index.js (tapa + formulario)
+// DESPEDIDA CONI — index.js (tapa + formulario)
 // ══════════════════════════════════════════════════════════
 
 // ── CONFIG: completa los textos editables ──────────────────
@@ -93,6 +93,98 @@ if (textarea) {
     this.style.height = this.scrollHeight + 'px';
     if (charCount) charCount.textContent = this.value.length;
   });
+}
+
+// ── BUSCADOR DE CANCIÓN (SPOTIFY) ───────────────────────────────────
+const cancionSearch = document.getElementById('cancionSearch');
+const songResults   = document.getElementById('songResults');
+const songSelected  = document.getElementById('songSelected');
+const songCover     = document.getElementById('songCover');
+const songName      = document.getElementById('songName');
+const songArtist    = document.getElementById('songArtist');
+const songClear     = document.getElementById('songClear');
+const cancionText   = document.getElementById('cancionText');
+const cancionUri    = document.getElementById('cancionUri');
+let   searchTimer   = null;
+
+cancionSearch.addEventListener('input', function () {
+  clearTimeout(searchTimer);
+  const q = this.value.trim();
+  songResults.classList.remove('open');
+  if (q.length < 2) return;
+  songResults.innerHTML = '<p class="song-no-results song-loading">Buscando…</p>';
+  songResults.classList.add('open');
+  searchTimer = setTimeout(() => buscarCancion(q), 420);
+});
+
+document.addEventListener('click', e => {
+  if (!e.target.closest('.song-wrap')) songResults.classList.remove('open');
+});
+
+async function buscarCancion(q) {
+  try {
+    const res  = await fetch(`/.netlify/functions/spotify-search?q=${encodeURIComponent(q)}`);
+    const data = await res.json();
+
+    if (data.error) {
+      songResults.innerHTML = `<p class="song-no-results">Error: ${escapeHtml(data.error)}</p>`;
+      songResults.classList.add('open');
+      return;
+    }
+
+    if (!Array.isArray(data) || !data.length) {
+      songResults.innerHTML = '<p class="song-no-results">Sin resultados</p>';
+    } else {
+      songResults.innerHTML = data.map(t => `
+        <button type="button" class="song-result"
+          data-uri="${escapeAttr(t.uri)}"
+          data-name="${escapeAttr(t.name)}"
+          data-artist="${escapeAttr(t.artist)}"
+          data-cover="${escapeAttr(t.cover || '')}">
+          ${t.cover
+            ? `<img src="${escapeAttr(t.cover)}" alt="" class="result-cover">`
+            : '<span class="result-cover result-cover--empty">♪</span>'}
+          <span class="result-info">
+            <span class="result-name">${escapeHtml(t.name)}</span>
+            <span class="result-artist">${escapeHtml(t.artist)}</span>
+          </span>
+        </button>`).join('');
+      songResults.querySelectorAll('.song-result').forEach(btn =>
+        btn.addEventListener('click', () => seleccionarCancion(btn))
+      );
+    }
+    songResults.classList.add('open');
+  } catch (err) {
+    songResults.innerHTML = `<p class="song-no-results">Sin conexión con Spotify</p>`;
+    songResults.classList.add('open');
+  }
+}
+
+function seleccionarCancion(btn) {
+  const name   = btn.dataset.name;
+  const artist = btn.dataset.artist;
+  const uri    = btn.dataset.uri;
+  const cover  = btn.dataset.cover;
+  cancionText.value      = `${artist} — ${name}`;
+  cancionUri.value       = uri;
+  songName.textContent   = name;
+  songArtist.textContent = artist;
+  if (cover) { songCover.src = cover; songCover.style.display = 'block'; }
+  else        { songCover.style.display = 'none'; }
+  songResults.classList.remove('open');
+  songSelected.classList.add('show');
+  cancionSearch.value = '';
+  cancionSearch.closest('.field-float').classList.remove('focused', 'filled');
+}
+
+songClear.addEventListener('click', () => {
+  cancionText.value = ''; cancionUri.value = '';
+  songSelected.classList.remove('show');
+  songCover.src = ''; songCover.style.display = 'none';
+});
+
+function escapeAttr(s) {
+  return String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
 }
 
 // ── INFO MODAL ──────────────────────────────────────────────────────
@@ -305,6 +397,10 @@ function reiniciarIndex() {
   document.getElementById('uploadArea').classList.remove('has-file');
   const ulbl = document.querySelector('#uploadArea .upload-row-label');
   if (ulbl) ulbl.textContent = CONFIG.fotoLabel;
+  cancionText.value = ''; cancionUri.value = '';
+  songSelected.classList.remove('show');
+  songCover.src = ''; songCover.style.display = 'none';
+  songResults.classList.remove('open');
   document.querySelectorAll('.field-float').forEach(w => w.classList.remove('filled', 'focused'));
 }
 

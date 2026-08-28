@@ -517,6 +517,174 @@ textarea::placeholder{
   text-align:right;
 }
 
+/* ── Buscador de canción (Spotify) ── */
+
+.song-wrap{
+  position:static;
+}
+
+.song-results{
+  display:none;
+  width:100%;
+  margin-top:4px;
+  background:var(--cream-soft);
+  border:1px solid rgba(58,27,18,0.12);
+  border-radius:12px;
+  overflow-y:auto;
+  max-height:220px;
+  box-shadow:0 8px 32px rgba(74,11,20,0.18);
+}
+
+.song-results.open{ display:block; }
+
+.song-results::-webkit-scrollbar{ width:4px; }
+.song-results::-webkit-scrollbar-track{ background:transparent; }
+.song-results::-webkit-scrollbar-thumb{
+  background:rgba(29,185,84,0.35);
+  border-radius:2px;
+}
+
+.song-result{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  width:100%;
+  padding:10px 14px;
+  border:none;
+  background:transparent;
+  cursor:pointer;
+  text-align:left;
+  transition:background 0.15s ease;
+  border-bottom:1px solid rgba(58,27,18,0.08);
+}
+
+.song-result:last-child{ border-bottom:none; }
+
+.song-result:hover{
+  background:rgba(29,185,84,0.07);
+}
+
+.result-cover{
+  width:42px;
+  height:42px;
+  border-radius:6px;
+  object-fit:cover;
+  flex-shrink:0;
+}
+
+.result-cover--empty{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:rgba(58,27,18,0.06);
+  color:rgba(58,27,18,0.32);
+  font-size:1.1rem;
+}
+
+.result-info{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  min-width:0;
+}
+
+.result-name{
+  font-family:var(--font-body);
+  font-size:0.88rem;
+  color:var(--ink);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.result-artist{
+  font-family:var(--font-body);
+  font-size:0.78rem;
+  color:var(--ink-soft);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.song-loading{
+  animation:pulse 1s ease-in-out infinite;
+  color:var(--ink-soft) !important;
+}
+
+.song-no-results{
+  padding:16px 14px;
+  font-family:var(--font-body);
+  font-size:0.85rem;
+  color:rgba(58,27,18,0.4);
+  text-align:center;
+}
+
+.song-selected{
+  display:none;
+  align-items:center;
+  gap:12px;
+  margin-top:10px;
+  padding:10px 14px;
+  background:rgba(29,185,84,0.08);
+  border:1px solid rgba(29,185,84,0.3);
+  border-radius:10px;
+}
+
+.song-selected.show{ display:flex; }
+
+.song-selected .song-cover{
+  width:46px;
+  height:46px;
+  border-radius:8px;
+  object-fit:cover;
+  flex-shrink:0;
+}
+
+.song-info{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  flex:1;
+  min-width:0;
+}
+
+.song-name{
+  font-family:var(--font-body);
+  font-size:0.9rem;
+  color:var(--ink);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.song-artist{
+  font-family:var(--font-body);
+  font-size:0.78rem;
+  color:var(--spotify-green);
+}
+
+.song-clear{
+  border:none;
+  background:transparent;
+  color:rgba(58,27,18,0.32);
+  font-size:1.3rem;
+  line-height:1;
+  padding:4px 6px;
+  cursor:pointer;
+  transition:color 0.2s;
+  flex-shrink:0;
+}
+
+.song-clear:hover{ color:var(--red); }
+
+@media(max-width:900px){
+  .result-cover{ width:36px; height:36px; }
+  .result-name{ font-size:0.82rem; }
+  .result-artist{ font-size:0.72rem; }
+  .song-selected .song-cover{ width:36px; height:36px; }
+  .song-name{ font-size:0.82rem; }
+}
+
 /* ── Subida de foto ── */
 
 .upload-row{
@@ -1068,7 +1236,7 @@ textarea::placeholder{
   }
 
   .book{
-    width:min(84vw, 380px);
+    width:min(84vw, 380px, calc((100dvh - 180px) * 9 / 16));
     aspect-ratio:9/16;
     height:auto;
     min-height:0;

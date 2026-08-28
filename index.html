@@ -139,22 +139,39 @@
                 <!-- CANCIÓN (texto simple por ahora; se reemplaza por buscador de Spotify más adelante) -->
 
                 <div class="field-group fg-spotify">
-                  <div class="field-float">
-                    <input
-                      type="text"
-                      id="cancion"
-                      name="cancion"
-                      placeholder=" "
-                      autocomplete="off"
-                    />
-                    <label class="field-label" for="cancion" data-cfg="cancionLabel"
-                      >Una canción para su playlist de viaje (opcional):</label
-                    >
-                    <span class="field-line"></span>
+                  <div class="song-wrap">
+                    <div class="field-float song-search-float">
+                      <input
+                        type="text"
+                        id="cancionSearch"
+                        placeholder=" "
+                        autocomplete="off"
+                        spellcheck="false"
+                      />
+                      <label class="field-label" for="cancionSearch" data-cfg="cancionLabel"
+                        >Buscá una canción para su playlist de viaje (opcional):</label
+                      >
+                      <span class="field-line"></span>
+                    </div>
+                    <div class="song-results" id="songResults"></div>
+                    <div class="song-selected" id="songSelected">
+                      <img class="song-cover" id="songCover" src="" alt="" />
+                      <div class="song-info">
+                        <span class="song-name" id="songName"></span>
+                        <span class="song-artist" id="songArtist"></span>
+                      </div>
+                      <button
+                        type="button"
+                        class="song-clear"
+                        id="songClear"
+                        aria-label="Quitar canción"
+                      >
+                        ×
+                      </button>
+                    </div>
                   </div>
-                  <p class="field-hint" data-cfg="cancionHint">
-                    Un tema que le recuerde a casa, o que le quede bien a España
-                  </p>
+                  <input type="hidden" name="cancion" id="cancionText" />
+                  <input type="hidden" name="cancion_uri" id="cancionUri" />
                 </div>
 
                 <!-- FOTO -->
